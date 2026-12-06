@@ -5,7 +5,7 @@ import json
 import re
 from datetime import date, datetime
 
-from configuration import safe_text, validate_care_config
+from configuration import FOOD_TYPES, safe_text, valid_grams, validate_care_config
 
 
 def validate_nutrition_plan(plan, config):
@@ -13,7 +13,8 @@ def validate_nutrition_plan(plan, config):
     required = {'id', 'approved_by', 'approved_message', 'approved_at', 'effective',
                 'food_products', 'notice_time', 'stages'}
     if (not isinstance(plan, dict) or not required <= set(plan)
-            or set(plan) - required - {'care_slots'}):
+            or set(plan) - required - {'care_slots', 'food_transfer_policy', 'notice_scope',
+                                      'food_display', 'reported_eaten', 'approval_context', 'storage_safety'}):
         raise ValueError('Invalid approved nutrition plan fields')
     if not isinstance(plan['id'], str) or not re.fullmatch(r'[a-z0-9][a-z0-9_-]{0,63}', plan['id']):
         raise ValueError('Invalid approved nutrition plan identity')
@@ -28,11 +29,47 @@ def validate_nutrition_plan(plan, config):
         raise ValueError('Nutrition plan cannot change an earlier date')
     if not isinstance(plan['stages'], list) or not plan['stages'] or plan['stages'][0]['start'] != plan['effective']:
         raise ValueError('Nutrition plan requires an initial stage on its effective date')
+    validate_plan_details(plan)
     if 'care_slots' in plan:
         validate_care_slots(plan['care_slots'])
     candidate = replacement_config(config, plan)
     validate_care_config(candidate)
     return candidate
+
+
+def validate_plan_details(plan):
+    """Validate optional owner instructions before any record changes."""
+    if 'approval_context' in plan and not safe_text(plan['approval_context'], 2048):
+        raise ValueError('Invalid nutrition approval context')
+    if 'storage_safety' in plan:
+        safety = plan['storage_safety']
+        if (not isinstance(safety, dict) or safety != {
+                'label_storage_limit_hours': None,
+                'do_not_issue_expired_open_can_food': True,
+                'require_safe_source_for_servings_after_label_limit': True,
+                'reminders_enabled': False}):
+            raise ValueError('Invalid nutrition storage safety limitation')
+    reports = plan.get('reported_eaten', [])
+    if not isinstance(reports, list):
+        raise ValueError('Invalid eaten reports')
+    messages = set()
+    for report in reports:
+        if (not isinstance(report, dict) or set(report) != {
+                'date', 'grams', 'reported_by', 'reported_at', 'source_message'}):
+            raise ValueError('Invalid eaten report fields')
+        day = date.fromisoformat(report['date'])
+        at = datetime.fromisoformat(report['reported_at'])
+        if at.tzinfo is None or day > at.date():
+            raise ValueError('Invalid eaten report date')
+        if any(not safe_text(report[field], 256) for field in ('reported_by', 'source_message')):
+            raise ValueError('Invalid eaten report source')
+        grams = report['grams']
+        if (not isinstance(grams, dict) or not grams or set(grams) - set(FOOD_TYPES)
+                or any(not valid_grams(value) for value in grams.values())):
+            raise ValueError('Invalid eaten report grams')
+        if report['source_message'] in messages:
+            raise ValueError('Duplicate eaten report source')
+        messages.add(report['source_message'])
 
 
 def validate_care_slots(slots):
@@ -71,6 +108,11 @@ def replacement_config(config, plan):
     candidate['food_products'] = copy.deepcopy(plan['food_products'])
     candidate['nutrition_plan_id'] = plan['id']
     candidate['nutrition_notice_time'] = plan['notice_time']
+    for source, target in (('food_transfer_policy', 'food_transfer_policy'),
+                           ('notice_scope', 'nutrition_notice_scope'),
+                           ('food_display', 'food_display')):
+        if source in plan:
+            candidate[target] = plan[source]
     if 'care_slots' in plan:
         candidate['slots'] = replacement_care_slots(candidate['slots'], plan['care_slots'])
         if 'bowls' in plan['care_slots']['dinner']['cleaning_tasks']:
@@ -115,6 +157,10 @@ def apply_nutrition_plan(state, plan, now):
     }
     state.setdefault('nutrition_plan_history', []).append(previous_plan)
     state['config'] = candidate
+    for report in plan.get('reported_eaten', []):
+        # A report records intake, never portion-issued task completion.
+        state.setdefault('eaten_reports', {}).setdefault(
+            report['source_message'], copy.deepcopy(report))
     if 'care_slots' in plan:
         state['schedule_history'] = history
         if pending:

@@ -165,6 +165,8 @@ def food_metadata(config, kind):
     product = config.get('food_products', {}).get(kind)
     metadata = ({'food_name': product['name'], 'food_label': product['label'],
                  'button_name': product['button_label']} if product else {})
+    if product and config.get('food_display') == 'labels':
+        metadata['food_label_only'] = True
     if kind in ('wet', 'wet_new'):
         metadata['wet_can_grams'] = (product or {}).get('pack_grams', config['wet_can_grams'])
     return metadata
@@ -418,9 +420,17 @@ def generate_due(s, now):
             if at > now or (cutoff is not None and at.timestamp() <= cutoff.timestamp()):
                 continue
             cid = checklist_id(day, slot)
+            already_saved = cid in s['checklists']
             ensure_checklist(s, day, slot, index)
+            if not s['checklists'][cid]['task_ids']:
+                # A zero-food, zero-care slot needs no new checklist or push.
+                # Keep any previously saved snapshot unchanged.
+                if not already_saved:
+                    del s['checklists'][cid]
+                continue
             # An imported or early-created checklist still needs its first announcement.
-            if s['checklists'][cid].get('announced_at') is None:
+            if (s['checklists'][cid].get('announced_at') is None
+                    and s['checklists'][cid]['task_ids']):
                 fresh.append(cid)
         day += timedelta(days=1)
     return fresh
@@ -544,6 +554,8 @@ def revised_nutrition(config):
 
 def product_row(task):
     """Use the saved product identity, with the food type stated in Russian."""
+    if task.get('food_label_only'):
+        return f'☐ {grams_text(task["grams"])} г {task["food_label"]}.'
     if task.get('plain_product'):
         return f'☐ {grams_text(task["grams"])} г {task["food_name"]}.'
     name = re.sub(r'^Royal Canin ', '', task['food_name'])
@@ -861,6 +873,12 @@ def notice_food_label(config, kind):
 
 
 def nutrition_notice(config, stage):
+    if config.get('nutrition_notice_scope') == 'breakfast':
+        portions = ', '.join(
+            f'{grams_text(food_portions(stage, kind)[0])} г {food_label(config, kind)}'
+            for kind in FOOD_TYPES if food_portions(stage, kind)[0])
+        return (f'🙀 {stage["advance_notice"]} '
+                f'Завтра в {config["slots"][0]["time"]} — {portions}.')
     revised = revised_nutrition(config)
     lines = ['🙀 Экорн · Завтра меняем порции!' if revised
              else '🔄 Acorn · Завтра меняем корм!', '',
@@ -883,6 +901,9 @@ def emission_notices(s, item, now):
     suppressed = set()
     if nutrition and (s.get('progression_hold') or instant(item['at']).date() != now.date()):
         suppressed.update(nutrition)
+    active_stages = {stage['id'] for stage in s['config']['stages']}
+    suppressed.update(text for key, text in item.get('nutrition_notices', {}).items()
+                      if key not in active_stages)
     if s.get('progression_hold') and item.get('vet_notice'):
         suppressed.add(item['vet_notice'])
     return [text for text in item['notices'] if text not in suppressed]
@@ -1104,6 +1125,28 @@ def update(s, args, now):
         times = {s['tasks'][key]['next_repeat_at'] for key in changed}
         result += '\nСледующее напоминание: ' + ', '.join(sorted(times)) + '.'
     return result
+
+
+def record_eaten(s, task_id, grams, actor, now, message_id):
+    """Save an explicit intake report without changing any issued-portion task."""
+    task = s['tasks'].get(task_id)
+    if (task is None or task['type'] not in FOOD_TYPES or due(task) > now
+            or not valid_grams(grams)):
+        raise ValueError('Нужны сохранённый пункт кормления и неотрицательное число граммов.')
+    report = {'task_id': task_id, 'date': due(task).date().isoformat(),
+              'grams': {task['type']: grams}, 'reported_by': actor,
+              'reported_at': iso(now), 'source_message': message_id}
+    reports = s.setdefault('eaten_reports', {})
+    previous = reports.get(message_id)
+    if previous and any(previous.get(key) != report[key]
+                        for key in ('task_id', 'grams', 'reported_by')):
+        raise ValueError('Это сообщение уже содержит другой отчёт.')
+    if previous is None:
+        reports[message_id] = report
+        audit(s, 'eaten_reported', actor, now, task_id=task_id, grams=grams,
+              message_id=message_id)
+    return (f'Записано съедено: {grams_text(grams)} г. '
+            'Это отдельный отчёт, не отметка о выдаче и не добавка к следующей порции.')
 
 
 def plan_consumption(config):

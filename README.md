@@ -10,7 +10,8 @@ The source repository is [LionZXYOrg/acorn-care-bot](https://github.com/LionZXYO
 The example plan uses `07:00`, `14:00`, and `19:00` in `Europe/London`.
 The legacy example washes bowls and wipes the feeding area once daily at breakfast.
 Litter cleaning runs at breakfast and dinner. The legacy example replaces water only at breakfast.
-The approved November plan also washes used bowls and checks drinking water at dinner.
+The active home plan keeps bowl washing and water replacement at breakfast only.
+Dinner keeps litter cleaning. Explicit cleaning transfers remain separate from this routine.
 Lunch has no routine cleaning.
 
 Quiet hours run from `23:00` to `07:00`, including seasonal clock changes.
@@ -166,7 +167,54 @@ Restarts preserve treatment confirmations, transfers, and delivery records.
 The bot does not collect missed treatment dates into a combined dose.
 Unresolved earlier treatment requires clarification before another dose reminder.
 
-### Approved November food transition
+### Approved December food transition
+
+`nutrition-plan-2026-12.json` contains plan `nutrition-2026-12-06-r1`, effective December 6, 2026.
+Both home deployment profiles install this plan. The suspended suite remains inactive.
+The old immutable November plan stays in the repository for audit and migration tests.
+
+`palmette` reported veterinary approval of approximately 234 kcal/day and the transition in message `telegram_-1004424243504_784`.
+Message `telegram_-1004424243504_786` confirms no further food after the reported intake and stops storage reminders.
+The bot records these approvals. It does not independently calculate or verify the calories.
+
+December 6 has one food serving at 19:00: 20 g Мусс, 8 g Jelly, and 22 g Гастро сухой.
+Breakfast has routine care only. Lunch has no routine food or care message.
+The bot records the already eaten 41 g mousse, 16 g Jelly, and 13 g GI dry separately.
+It does not reissue those amounts or mark any saved task completed from that report.
+Existing explicit transfers remain saved and can add previously approved one-time tasks or food.
+
+From December 7, meals run at 07:00, 14:00, and 19:00 in `Europe/London`.
+The plan file contains every exact meal portion and stage end date.
+The transition ends December 19. The final daily portions are 85 g Jelly and 38 g Kitten Dry.
+The product labels are `Мусс`, `Jelly`, `Гастро сухой`, and `Kitten Dry`.
+Treatment instructions, caregiver mentions, cleaning routines, and buttons stay unchanged.
+
+Eight stage notices run once at 19:30 on the day before each change.
+They mention both caregivers and show only tomorrow's breakfast products and grams.
+The first-morning banner also shows only that meal, not daily totals or later meals.
+Automatic repeats and previous-feeding warnings remain disabled.
+There are no can-storage reminders. The plan retains the requirement not to issue expired open-can food.
+The package storage limit remains unknown. A later serving needs a safe source within that limit.
+
+The plan sets `food_transfer_policy` to `planned_only` during installation, including on an existing state file.
+Future food moves do not add uneaten grams to another meal.
+Existing recorded transfers keep their original amounts and product identities. Cleaning transfers still work.
+A product mismatch keeps the queued transfer for review instead of discarding it.
+Startup preserves saved task snapshots, confirmations, health holds, pauses, and delivery records.
+If a health hold exists, the held portions remain active until the owners approve resumption.
+Before deployment, review live holds, queued transfers, and any already saved December 6 checklist.
+A saved checklist is not regenerated or sent again to apply new portions.
+Use the existing worker for the dinner push. Do not create a second scheduler or receiver.
+
+The optional `notice_scope: breakfast` sets breakfast-only advance notices.
+The optional `food_display: labels` saves short product labels in new task snapshots.
+These fields do not change historical product snapshots or old immutable plan files.
+The plan's `reported_eaten` entries populate separate intake records once during installation.
+Storage safety metadata does not start a reminder or authorize expired food.
+
+### Historical November food transition
+
+The December plan replaces this plan from December 6 onward. The file below remains unchanged.
 
 `nutrition-plan-2026-11.json` contains the revised plan approved on November 9, 2026, in message `telegram_-1004424243504_634`.
 The latest approval replaces all earlier November portions and uses Kitten in Jelly, not the earlier wet product.
@@ -275,6 +323,7 @@ For one exact task, use these commands:
 /done 2026-10-20_07:00_wet
 /skip 2026-10-20_07:00_bowls
 /snooze 2026-10-20_07:00_water 30
+/eaten 2026-12-06_19:00_wet 12.5
 /health_hold Appetite or stool problem. Stage changes need review.
 ```
 
@@ -284,7 +333,13 @@ Cleaning types are `litter`, `bowls`, and `water`.
 Snoozes accept `30` or `60` minutes.
 The bot does not treat an ambiguous “done” as completion of every task.
 It accepts old text-button labels only when they match one stored task exactly.
-These commands do not confirm that the kitten ate the issued food.
+Completion buttons and `/done` record that somebody issued the portion. They do not record eaten amounts.
+Use `/eaten TASK_ID GRAMS` to report actual intake for one saved food task.
+The amount is the total eaten for that task, not an extra amount to add to the previous report.
+A later report corrects that task's intake. Earlier reports remain in `eaten_reports` for audit.
+The December 6 imported daily report has no task identifier and is not another scheduled portion.
+The command accepts zero and decimal grams. It rejects future tasks, cleaning tasks, and invalid numbers.
+It does not complete, skip, transfer, or change any portion. It does not infer intake from buttons.
 A health hold requires veterinary advice before the owners resume the transition plan.
 This version does not infer care reports from free text or offer a command to change the diet.
 

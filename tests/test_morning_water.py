@@ -72,6 +72,8 @@ class MorningWaterTests(unittest.TestCase):
         state = self.state()
         home = json.loads((ROOT / 'deploy/standalone/config.json').read_text())
         home.pop('treatments', None)
+        # Keep this regression on the immutable plan that introduced evening care.
+        home['nutrition_plan'] = json.loads((ROOT / 'nutrition-plan-2026-11.json').read_text())
         state['standalone'] = {'schema': 1, 'identity': None, 'offset': 0, 'outbox': {}}
         with tempfile.TemporaryDirectory(dir=ROOT / '.test-tmp') as directory:
             path = Path(directory) / 'state.json'

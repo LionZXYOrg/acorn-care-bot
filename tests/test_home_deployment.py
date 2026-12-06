@@ -174,13 +174,13 @@ class StandaloneHomeTests(unittest.TestCase):
 
     def test_approved_configuration_loads_and_preserves_nutrition_plan(self):
         config = load_care_config(STANDALONE / 'config.json')
-        plan = json.loads((ROOT / 'nutrition-plan-2026-11.json').read_text())
+        plan = json.loads((ROOT / 'nutrition-plan-2026-12.json').read_text())
         self.assertEqual(config['nutrition_plan'], plan)
         self.assertEqual(config['nutrition_plan_id'], plan['id'])
         self.assertEqual(config['nutrition_notice_time'], plan['notice_time'])
         self.assertEqual(config['food_products'], plan['food_products'])
         self.assertIs(config['automatic_repeats'], False)
-        self.assertEqual(config['food_transfer_policy'], 'add_full')
+        self.assertEqual(config['food_transfer_policy'], 'planned_only')
         self.assertEqual(config['mention'], '@palmette @LionZXY')
         self.assertEqual(properties(), {
             'TELEGRAM_CHAT_ID': '-1004424243504', 'TELEGRAM_TOPIC_ID': '210',

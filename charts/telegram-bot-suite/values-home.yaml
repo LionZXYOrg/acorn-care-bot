@@ -311,11 +311,139 @@ workers:
             "daily_dry_new": 0
           },
           {
-            "id": "dry_step_1",
+            "id": "dec_2026_12_06",
             "start": "2026-12-06",
-            "label": "Добавляем сухой Kitten",
+            "end": "2026-12-06",
+            "label": "Только остаток на ужин",
+            "morning_notice": false,
+            "wet": [
+              0,
+              0,
+              20
+            ],
+            "daily_wet": 20,
+            "wet_new": [
+              0,
+              0,
+              8
+            ],
+            "daily_wet_new": 8,
+            "dry": [
+              0,
+              0,
+              22
+            ],
+            "daily_dry": 22,
+            "dry_new": [
+              0,
+              0,
+              0
+            ],
+            "daily_dry_new": 0
+          },
+          {
+            "id": "dec_2026_12_07",
+            "start": "2026-12-07",
+            "end": "2026-12-07",
+            "label": "Переход на Jelly",
             "morning_notice": true,
-            "advance_notice": "С 6 декабря убираем мусс GI и добавляем сухой Kitten.",
+            "advance_notice": "Переход на Jelly.",
+            "wet": [
+              30,
+              30,
+              30
+            ],
+            "daily_wet": 90,
+            "wet_new": [
+              13,
+              13,
+              12
+            ],
+            "daily_wet_new": 38,
+            "dry": [
+              8,
+              8,
+              9
+            ],
+            "daily_dry": 25,
+            "dry_new": [
+              0,
+              0,
+              0
+            ],
+            "daily_dry_new": 0
+          },
+          {
+            "id": "dec_2026_12_08",
+            "start": "2026-12-08",
+            "end": "2026-12-08",
+            "label": "Меняем порции",
+            "morning_notice": true,
+            "advance_notice": "Меняем порции.",
+            "wet": [
+              22,
+              21,
+              22
+            ],
+            "daily_wet": 65,
+            "wet_new": [
+              18,
+              18,
+              18
+            ],
+            "daily_wet_new": 54,
+            "dry": [
+              9,
+              9,
+              10
+            ],
+            "daily_dry": 28,
+            "dry_new": [
+              0,
+              0,
+              0
+            ],
+            "daily_dry_new": 0
+          },
+          {
+            "id": "dec_2026_12_09",
+            "start": "2026-12-09",
+            "end": "2026-12-09",
+            "label": "Увеличиваем Jelly",
+            "morning_notice": true,
+            "advance_notice": "Увеличиваем Jelly.",
+            "wet": [
+              13,
+              13,
+              14
+            ],
+            "daily_wet": 40,
+            "wet_new": [
+              23,
+              23,
+              24
+            ],
+            "daily_wet_new": 70,
+            "dry": [
+              10,
+              10,
+              10
+            ],
+            "daily_dry": 30,
+            "dry_new": [
+              0,
+              0,
+              0
+            ],
+            "daily_dry_new": 0
+          },
+          {
+            "id": "dec_2026_12_10",
+            "start": "2026-12-10",
+            "end": "2026-12-11",
+            "label": "Только Jelly и Гастро сухой",
+            "morning_notice": true,
+            "advance_notice": "Только Jelly и Гастро сухой.",
             "wet": [
               0,
               0,
@@ -323,30 +451,63 @@ workers:
             ],
             "daily_wet": 0,
             "wet_new": [
-              43,
-              42,
-              85
+              28,
+              28,
+              29
             ],
-            "daily_wet_new": 170,
+            "daily_wet_new": 85,
             "dry": [
-              10,
-              10,
-              11
+              12,
+              12,
+              12
             ],
-            "daily_dry": 31,
+            "daily_dry": 36,
+            "dry_new": [
+              0,
+              0,
+              0
+            ],
+            "daily_dry_new": 0
+          },
+          {
+            "id": "dec_2026_12_12",
+            "start": "2026-12-12",
+            "end": "2026-12-13",
+            "label": "Добавляем Kitten Dry",
+            "morning_notice": true,
+            "advance_notice": "Добавляем Kitten Dry.",
+            "wet": [
+              0,
+              0,
+              0
+            ],
+            "daily_wet": 0,
+            "wet_new": [
+              28,
+              28,
+              29
+            ],
+            "daily_wet_new": 85,
+            "dry": [
+              9,
+              9,
+              9
+            ],
+            "daily_dry": 27,
             "dry_new": [
               3,
               3,
-              3
+              4
             ],
-            "daily_dry_new": 9
+            "daily_dry_new": 10
           },
           {
-            "id": "dry_step_2",
-            "start": "2026-12-08",
-            "label": "Увеличиваем долю сухого Kitten",
+            "id": "dec_2026_12_14",
+            "start": "2026-12-14",
+            "end": "2026-12-16",
+            "label": "Увеличиваем Kitten Dry",
             "morning_notice": true,
-            "advance_notice": "С 8 декабря увеличиваем долю сухого Kitten.",
+            "advance_notice": "Увеличиваем Kitten Dry.",
             "wet": [
               0,
               0,
@@ -354,17 +515,17 @@ workers:
             ],
             "daily_wet": 0,
             "wet_new": [
-              43,
-              42,
-              85
+              28,
+              28,
+              29
             ],
-            "daily_wet_new": 170,
+            "daily_wet_new": 85,
             "dry": [
-              7,
-              7,
-              7
+              6,
+              5,
+              6
             ],
-            "daily_dry": 21,
+            "daily_dry": 17,
             "dry_new": [
               6,
               7,
@@ -373,11 +534,12 @@ workers:
             "daily_dry_new": 20
           },
           {
-            "id": "dry_step_3",
-            "start": "2026-12-10",
-            "label": "Следующий этап сухого корма",
+            "id": "dec_2026_12_17",
+            "start": "2026-12-17",
+            "end": "2026-12-18",
+            "label": "Завершаем переход",
             "morning_notice": true,
-            "advance_notice": "С 10 декабря увеличиваем долю сухого Kitten.",
+            "advance_notice": "Завершаем переход.",
             "wet": [
               0,
               0,
@@ -385,30 +547,31 @@ workers:
             ],
             "daily_wet": 0,
             "wet_new": [
-              43,
-              42,
-              85
+              28,
+              28,
+              29
             ],
-            "daily_wet_new": 170,
+            "daily_wet_new": 85,
             "dry": [
               3,
               3,
-              4
+              3
             ],
-            "daily_dry": 10,
+            "daily_dry": 9,
             "dry_new": [
-              11,
-              11,
+              10,
+              9,
               10
             ],
-            "daily_dry_new": 32
+            "daily_dry_new": 29
           },
           {
-            "id": "regular_kitten",
-            "start": "2026-12-12",
-            "label": "Обычный рацион Kitten",
+            "id": "dec_2026_12_19",
+            "start": "2026-12-19",
+            "end": null,
+            "label": "Переход завершён",
             "morning_notice": true,
-            "advance_notice": "С 12 декабря убираем сухой GI. Остаются желе Kitten и сухой Kitten.",
+            "advance_notice": "Переход завершён.",
             "wet": [
               0,
               0,
@@ -416,11 +579,11 @@ workers:
             ],
             "daily_wet": 0,
             "wet_new": [
-              43,
-              42,
-              85
+              28,
+              28,
+              29
             ],
-            "daily_wet_new": 170,
+            "daily_wet_new": 85,
             "dry": [
               0,
               0,
@@ -428,99 +591,103 @@ workers:
             ],
             "daily_dry": 0,
             "dry_new": [
-              14,
-              14,
-              14
+              13,
+              12,
+              13
             ],
-            "daily_dry_new": 42
+            "daily_dry_new": 38
           }
         ],
         "dry_amounts_are_full_daily_totals": true,
         "portion_note": "Порции взяты из вашего плана перехода. Это не индивидуальное ветеринарное назначение и не постоянная норма для растущего котёнка.",
         "mention": "@palmette @LionZXY",
-        "food_transfer_policy": "add_full",
+        "food_transfer_policy": "planned_only",
         "food_products": {
           "wet": {
             "name": "Royal Canin Veterinary Diet Gastrointestinal Kitten Ultra Soft Mousse",
-            "label": "Мусс GI",
-            "button_label": "Мусс GI",
+            "label": "Мусс",
+            "button_label": "Мусс",
             "pack_grams": 195
           },
           "wet_new": {
             "name": "Royal Canin Kitten Wet Food in Jelly",
-            "label": "Желе Kitten",
-            "button_label": "Желе Kitten",
+            "label": "Jelly",
+            "button_label": "Jelly",
             "pack_grams": 85
           },
           "dry": {
             "name": "Royal Canin Veterinary Diet Gastrointestinal Kitten Dry Food",
-            "label": "Сухой GI",
-            "button_label": "Сухой GI"
+            "label": "Гастро сухой",
+            "button_label": "Гастро сухой"
           },
           "dry_new": {
             "name": "Royal Canin Kitten Dry Food",
-            "label": "Сухой Kitten",
-            "button_label": "Сухой Kitten"
+            "label": "Kitten Dry",
+            "button_label": "Kitten Dry"
           }
         },
-        "nutrition_plan_id": "nutrition-2026-11-09-r5",
-        "nutrition_notice_time": "22:00",
+        "nutrition_plan_id": "nutrition-2026-12-06-r1",
+        "nutrition_notice_time": "19:30",
         "nutrition_plan": {
-          "id": "nutrition-2026-11-09-r5",
+          "id": "nutrition-2026-12-06-r1",
           "approved_by": "palmette",
-          "approved_message": "telegram_-1004424243504_634",
-          "approved_at": "2026-11-09T21:57:31+00:00",
-          "effective": "2026-11-10",
-          "notice_time": "22:00",
+          "approved_message": "telegram_-1004424243504_786",
+          "approved_at": "2026-12-06T00:19:30+00:00",
+          "effective": "2026-12-06",
+          "notice_time": "19:30",
+          "notice_scope": "breakfast",
+          "food_display": "labels",
+          "food_transfer_policy": "planned_only",
+          "approval_context": "Veterinary approval of approximately 234 kcal/day and the transition was reported by palmette in telegram_-1004424243504_784 at 2026-12-06T00:18:09Z. Calories were not independently verified. Message telegram_-1004424243504_786 at 00:19:30Z confirms no further food after the reported intake, requests only the December 6 dinner remainder, and stops storage reminders.",
           "food_products": {
             "wet": {
               "name": "Royal Canin Veterinary Diet Gastrointestinal Kitten Ultra Soft Mousse",
-              "label": "Мусс GI",
-              "button_label": "Мусс GI",
+              "label": "Мусс",
+              "button_label": "Мусс",
               "pack_grams": 195
             },
             "wet_new": {
               "name": "Royal Canin Kitten Wet Food in Jelly",
-              "label": "Желе Kitten",
-              "button_label": "Желе Kitten",
+              "label": "Jelly",
+              "button_label": "Jelly",
               "pack_grams": 85
             },
             "dry": {
               "name": "Royal Canin Veterinary Diet Gastrointestinal Kitten Dry Food",
-              "label": "Сухой GI",
-              "button_label": "Сухой GI"
+              "label": "Гастро сухой",
+              "button_label": "Гастро сухой"
             },
             "dry_new": {
               "name": "Royal Canin Kitten Dry Food",
-              "label": "Сухой Kitten",
-              "button_label": "Сухой Kitten"
+              "label": "Kitten Dry",
+              "button_label": "Kitten Dry"
             }
           },
           "stages": [
             {
-              "id": "gi_current",
-              "start": "2026-11-10",
-              "label": "Рацион до 29 ноября",
-              "morning_notice": true,
-              "advance_notice": "С 10 ноября меняем порции мусса GI и сухого GI.",
+              "id": "dec_2026_12_06",
+              "start": "2026-12-06",
+              "end": "2026-12-06",
+              "label": "Только остаток на ужин",
+              "morning_notice": false,
               "wet": [
-                32,
-                32,
-                65
+                0,
+                0,
+                20
               ],
-              "daily_wet": 129,
+              "daily_wet": 20,
               "wet_new": [
                 0,
                 0,
-                0
+                8
               ],
-              "daily_wet_new": 0,
+              "daily_wet_new": 8,
               "dry": [
-                15,
-                15,
-                16
+                0,
+                0,
+                22
               ],
-              "daily_dry": 46,
+              "daily_dry": 22,
               "dry_new": [
                 0,
                 0,
@@ -529,29 +696,30 @@ workers:
               "daily_dry_new": 0
             },
             {
-              "id": "wet_step_1",
-              "start": "2026-11-30",
-              "label": "Добавляем желе Kitten",
+              "id": "dec_2026_12_07",
+              "start": "2026-12-07",
+              "end": "2026-12-07",
+              "label": "Переход на Jelly",
               "morning_notice": true,
-              "advance_notice": "С 30 ноября добавляем желе Kitten.",
+              "advance_notice": "Переход на Jelly.",
               "wet": [
-                23,
-                23,
-                45
+                30,
+                30,
+                30
               ],
-              "daily_wet": 91,
+              "daily_wet": 90,
               "wet_new": [
-                11,
-                11,
-                21
+                13,
+                13,
+                12
               ],
-              "daily_wet_new": 43,
+              "daily_wet_new": 38,
               "dry": [
-                15,
-                15,
-                16
+                8,
+                8,
+                9
               ],
-              "daily_dry": 46,
+              "daily_dry": 25,
               "dry_new": [
                 0,
                 0,
@@ -560,29 +728,30 @@ workers:
               "daily_dry_new": 0
             },
             {
-              "id": "wet_step_2",
-              "start": "2026-12-02",
-              "label": "Увеличиваем долю желе Kitten",
+              "id": "dec_2026_12_08",
+              "start": "2026-12-08",
+              "end": "2026-12-08",
+              "label": "Меняем порции",
               "morning_notice": true,
-              "advance_notice": "С 2 декабря увеличиваем долю желе Kitten.",
+              "advance_notice": "Меняем порции.",
               "wet": [
-                16,
-                16,
-                33
+                22,
+                21,
+                22
               ],
               "daily_wet": 65,
               "wet_new": [
-                21,
-                21,
-                43
+                18,
+                18,
+                18
               ],
-              "daily_wet_new": 85,
+              "daily_wet_new": 54,
               "dry": [
-                14,
-                14,
-                15
+                9,
+                9,
+                10
               ],
-              "daily_dry": 43,
+              "daily_dry": 28,
               "dry_new": [
                 0,
                 0,
@@ -591,29 +760,30 @@ workers:
               "daily_dry_new": 0
             },
             {
-              "id": "wet_step_3",
-              "start": "2026-12-04",
-              "label": "Следующий этап влажного корма",
+              "id": "dec_2026_12_09",
+              "start": "2026-12-09",
+              "end": "2026-12-09",
+              "label": "Увеличиваем Jelly",
               "morning_notice": true,
-              "advance_notice": "С 4 декабря увеличиваем долю желе Kitten и меняем порции сухого GI.",
+              "advance_notice": "Увеличиваем Jelly.",
               "wet": [
-                10,
-                10,
-                20
+                13,
+                13,
+                14
               ],
               "daily_wet": 40,
               "wet_new": [
-                32,
-                32,
-                64
+                23,
+                23,
+                24
               ],
-              "daily_wet_new": 128,
+              "daily_wet_new": 70,
               "dry": [
-                13,
-                13,
-                13
+                10,
+                10,
+                10
               ],
-              "daily_dry": 39,
+              "daily_dry": 30,
               "dry_new": [
                 0,
                 0,
@@ -622,29 +792,30 @@ workers:
               "daily_dry_new": 0
             },
             {
-              "id": "wet_last_mousse",
-              "start": "2026-12-05",
-              "label": "Последний мусс GI за завтраком",
+              "id": "dec_2026_12_10",
+              "start": "2026-12-10",
+              "end": "2026-12-11",
+              "label": "Только Jelly и Гастро сухой",
               "morning_notice": true,
-              "advance_notice": "С 5 декабря мусс GI оставляем только в завтраке: 41 г. Меняем порции желе Kitten.",
+              "advance_notice": "Только Jelly и Гастро сухой.",
               "wet": [
-                41,
+                0,
                 0,
                 0
               ],
-              "daily_wet": 41,
+              "daily_wet": 0,
               "wet_new": [
-                16,
-                48,
-                64
+                28,
+                28,
+                29
               ],
-              "daily_wet_new": 128,
+              "daily_wet_new": 85,
               "dry": [
-                13,
-                13,
-                13
+                12,
+                12,
+                12
               ],
-              "daily_dry": 39,
+              "daily_dry": 36,
               "dry_new": [
                 0,
                 0,
@@ -653,11 +824,12 @@ workers:
               "daily_dry_new": 0
             },
             {
-              "id": "dry_step_1",
-              "start": "2026-12-06",
-              "label": "Добавляем сухой Kitten",
+              "id": "dec_2026_12_12",
+              "start": "2026-12-12",
+              "end": "2026-12-13",
+              "label": "Добавляем Kitten Dry",
               "morning_notice": true,
-              "advance_notice": "С 6 декабря убираем мусс GI и добавляем сухой Kitten.",
+              "advance_notice": "Добавляем Kitten Dry.",
               "wet": [
                 0,
                 0,
@@ -665,30 +837,31 @@ workers:
               ],
               "daily_wet": 0,
               "wet_new": [
-                43,
-                42,
-                85
+                28,
+                28,
+                29
               ],
-              "daily_wet_new": 170,
+              "daily_wet_new": 85,
               "dry": [
-                10,
-                10,
-                11
+                9,
+                9,
+                9
               ],
-              "daily_dry": 31,
+              "daily_dry": 27,
               "dry_new": [
                 3,
                 3,
-                3
+                4
               ],
-              "daily_dry_new": 9
+              "daily_dry_new": 10
             },
             {
-              "id": "dry_step_2",
-              "start": "2026-12-08",
-              "label": "Увеличиваем долю сухого Kitten",
+              "id": "dec_2026_12_14",
+              "start": "2026-12-14",
+              "end": "2026-12-16",
+              "label": "Увеличиваем Kitten Dry",
               "morning_notice": true,
-              "advance_notice": "С 8 декабря увеличиваем долю сухого Kitten.",
+              "advance_notice": "Увеличиваем Kitten Dry.",
               "wet": [
                 0,
                 0,
@@ -696,17 +869,17 @@ workers:
               ],
               "daily_wet": 0,
               "wet_new": [
-                43,
-                42,
-                85
+                28,
+                28,
+                29
               ],
-              "daily_wet_new": 170,
+              "daily_wet_new": 85,
               "dry": [
-                7,
-                7,
-                7
+                6,
+                5,
+                6
               ],
-              "daily_dry": 21,
+              "daily_dry": 17,
               "dry_new": [
                 6,
                 7,
@@ -715,11 +888,12 @@ workers:
               "daily_dry_new": 20
             },
             {
-              "id": "dry_step_3",
-              "start": "2026-12-10",
-              "label": "Следующий этап сухого корма",
+              "id": "dec_2026_12_17",
+              "start": "2026-12-17",
+              "end": "2026-12-18",
+              "label": "Завершаем переход",
               "morning_notice": true,
-              "advance_notice": "С 10 декабря увеличиваем долю сухого Kitten.",
+              "advance_notice": "Завершаем переход.",
               "wet": [
                 0,
                 0,
@@ -727,30 +901,31 @@ workers:
               ],
               "daily_wet": 0,
               "wet_new": [
-                43,
-                42,
-                85
+                28,
+                28,
+                29
               ],
-              "daily_wet_new": 170,
+              "daily_wet_new": 85,
               "dry": [
                 3,
                 3,
-                4
+                3
               ],
-              "daily_dry": 10,
+              "daily_dry": 9,
               "dry_new": [
-                11,
-                11,
+                10,
+                9,
                 10
               ],
-              "daily_dry_new": 32
+              "daily_dry_new": 29
             },
             {
-              "id": "regular_kitten",
-              "start": "2026-12-12",
-              "label": "Обычный рацион Kitten",
+              "id": "dec_2026_12_19",
+              "start": "2026-12-19",
+              "end": null,
+              "label": "Переход завершён",
               "morning_notice": true,
-              "advance_notice": "С 12 декабря убираем сухой GI. Остаются желе Kitten и сухой Kitten.",
+              "advance_notice": "Переход завершён.",
               "wet": [
                 0,
                 0,
@@ -758,11 +933,11 @@ workers:
               ],
               "daily_wet": 0,
               "wet_new": [
-                43,
-                42,
-                85
+                28,
+                28,
+                29
               ],
-              "daily_wet_new": 170,
+              "daily_wet_new": 85,
               "dry": [
                 0,
                 0,
@@ -770,42 +945,31 @@ workers:
               ],
               "daily_dry": 0,
               "dry_new": [
-                14,
-                14,
-                14
+                13,
+                12,
+                13
               ],
-              "daily_dry_new": 42
+              "daily_dry_new": 38
             }
           ],
-          "care_slots": {
-            "breakfast": {
-              "cleaning_tasks": [
-                "litter",
-                "bowls",
-                "water"
-              ],
-              "cleaning_labels": {
-                "litter": "Почистить лоток.",
-                "bowls": "Помыть миски.",
-                "water": "Налить свежую воду."
-              }
-            },
-            "lunch": {
-              "cleaning_tasks": [],
-              "cleaning_labels": {}
-            },
-            "dinner": {
-              "cleaning_tasks": [
-                "litter",
-                "bowls",
-                "water"
-              ],
-              "cleaning_labels": {
-                "litter": "Почистить лоток.",
-                "bowls": "Помыть использованные миски.",
-                "water": "Проверить питьевую воду."
-              }
+          "reported_eaten": [
+            {
+              "date": "2026-12-06",
+              "grams": {
+                "wet": 41,
+                "wet_new": 16,
+                "dry": 13
+              },
+              "reported_by": "palmette",
+              "reported_at": "2026-12-06T00:19:30+00:00",
+              "source_message": "telegram_-1004424243504_786"
             }
+          ],
+          "storage_safety": {
+            "label_storage_limit_hours": null,
+            "do_not_issue_expired_open_can_food": true,
+            "require_safe_source_for_servings_after_label_limit": true,
+            "reminders_enabled": false
           }
         },
         "treatments": [
@@ -819,7 +983,9 @@ workers:
             "approved_message": "telegram_-1004424243504_655",
             "approved_at": "2026-11-10T11:22:43+00:00"
           }
-        ]
+        ],
+        "nutrition_notice_scope": "breakfast",
+        "food_display": "labels"
       }
   ports:
   - name: acorn-health

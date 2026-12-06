@@ -72,6 +72,12 @@ def validate_care_config(c):
         if not isinstance(c['nutrition_notice_time'], str) or not re.fullmatch(r'\d{2}:\d{2}', c['nutrition_notice_time']):
             raise ValueError('Invalid nutrition notice time')
         time.fromisoformat(c['nutrition_notice_time'])
+    if c.get('food_transfer_policy', 'planned_only') not in ('planned_only', 'add_full'):
+        raise ValueError('Invalid food transfer policy')
+    if c.get('nutrition_notice_scope', 'daily') not in ('daily', 'breakfast'):
+        raise ValueError('Invalid nutrition notice scope')
+    if c.get('food_display', 'products') not in ('products', 'labels'):
+        raise ValueError('Invalid food display')
     slots = c['slots']
     if len(slots) != 3 or [s['key'] for s in slots] != ['breakfast', 'lunch', 'dinner']:
         raise ValueError('The portion plan requires three ordered meals')

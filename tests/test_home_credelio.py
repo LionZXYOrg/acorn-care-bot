@@ -33,7 +33,7 @@ class ApprovedTreatmentTests(unittest.TestCase):
             self.assertEqual(care_config['treatments'], [APPROVED])
             self.assertEqual([slot['time'] for slot in care_config['slots']],
                              ['07:00', '14:00', '19:00'])
-            self.assertEqual(care_config['nutrition_plan']['id'], 'nutrition-2026-11-09-r5')
+            self.assertEqual(care_config['nutrition_plan']['id'], 'nutrition-2026-12-06-r1')
             self.assertIs(care_config['automatic_repeats'], False)
 
 

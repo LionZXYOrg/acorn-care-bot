@@ -21,6 +21,7 @@ LOG = logging.getLogger('acorn')
 HELP = ('Используйте кнопки или точную команду для одного сохранённого пункта:\n'
         '/done YYYY-MM-DD_HH:MM_wet\n/skip YYYY-MM-DD_HH:MM_wet\n'
         '/snooze YYYY-MM-DD_HH:MM_wet 30\n'
+        '/eaten YYYY-MM-DD_HH:MM_wet 12.5 (съедено, отдельно от выдачи)\n'
         'Виды: wet, wet_new, dry, dry_new, litter, bowls, water, treatment_<id> (например treatment_credelio).\n'
         'Обработка: одна сохранённая доза; не удваивайте. Отложить можно на 30 или 60 минут.\n'
         '/health_hold причина: остановить смену этапов, но не уход.\n'
@@ -110,6 +111,17 @@ class Bot:
                 answer = care.health_hold(state, actor, rest.strip(), now)
                 care.audit(state, 'telegram_health_hold', actor, now,
                            telegram_user_id=message['from']['id'], message_id=mid)
+                return answer
+            if command == '/eaten':
+                eaten = re.fullmatch(
+                    r'(\d{4}-\d\d-\d\d_\d\d:\d\d_(?:wet|wet_new|dry|dry_new)) ([0-9]+(?:\.[0-9]+)?)', rest)
+                if not eaten:
+                    return HELP
+                try:
+                    answer = care.record_eaten(state, eaten[1], float(eaten[2]), actor, now, mid)
+                except ValueError:
+                    return 'Отчёт о съеденном не сохранён. Проверьте пункт и граммы.\n' + HELP
+                care.remember_caregiver(state, message['from'])
                 return answer
             match = re.fullmatch(r'(\d{4}-\d\d-\d\d_\d\d:\d\d)_(wet|wet_new|dry|dry_new|litter|bowls|water|'
                                  + treatments.KIND_PATTERN + r')(?: (30|60))?', rest)
