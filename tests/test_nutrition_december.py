@@ -10,7 +10,7 @@ from unittest.mock import patch
 import care
 import inline_ui
 from configuration import Runtime, validate_care_config
-from nutrition_plan import apply_nutrition_plan, validate_nutrition_plan
+from nutrition_plan import apply_nutrition_plan, validate_nutrition_plan, replacement_config
 from service import Bot
 from storage import Store, migrate_morning_only_bowls
 from test_service import FakeClient
@@ -18,7 +18,10 @@ from test_service import FakeClient
 ROOT = Path(__file__).resolve().parents[1]
 OLD = json.loads((ROOT / 'nutrition-plan-2026-11.json').read_text())
 PLAN = json.loads((ROOT / 'nutrition-plan-2026-12.json').read_text())
-HOME = json.loads((ROOT / 'deploy/standalone/config.json').read_text())
+# Keep the original approval tests independent of later deployment revisions.
+CURRENT_HOME = json.loads((ROOT / 'deploy/standalone/config.json').read_text())
+HOME = replacement_config(CURRENT_HOME, PLAN)
+HOME['nutrition_plan'] = PLAN
 NOW = care.instant('2026-12-06T00:19:30+00:00')
 KINDS = ('wet', 'wet_new', 'dry', 'dry_new')
 EXPECTED = [

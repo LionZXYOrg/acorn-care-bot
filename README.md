@@ -169,7 +169,9 @@ Unresolved earlier treatment requires clarification before another dose reminder
 
 ### Approved December food transition
 
-`nutrition-plan-2026-12.json` contains plan `nutrition-2026-12-06-r1`, effective December 6, 2026.
+`nutrition-plan-2026-12-r2.json` contains plan `nutrition-2026-12-06-r2`, effective December 6, 2026.
+The original December plan remains unchanged for audit.
+Message `telegram_-1004424243504_793` moves the December 7 stage and all later stages one day earlier.
 Both home deployment profiles install this plan. The suspended suite remains inactive.
 The old immutable November plan stays in the repository for audit and migration tests.
 
@@ -177,19 +179,24 @@ The old immutable November plan stays in the repository for audit and migration 
 Message `telegram_-1004424243504_786` confirms no further food after the reported intake and stops storage reminders.
 The bot records these approvals. It does not independently calculate or verify the calories.
 
-December 6 has one food serving at 19:00: 20 g Мусс, 8 g Jelly, and 22 g Гастро сухой.
-Breakfast has routine care only. Lunch has no routine food or care message.
+The earlier December 6 dinner-only remainder is superseded, not added to the new portions.
+The December 6 lunch is 30 g Мусс, 13 g Jelly, and 8 g Гастро сухой.
+The December 6 dinner is 30 g Мусс, 12 g Jelly, and 9 g Гастро сухой.
+Saved breakfast tasks and earlier intake records stay unchanged.
+Do not backfill an earlier meal.
 The bot records the already eaten 41 g mousse, 16 g Jelly, and 13 g GI dry separately.
 It does not reissue those amounts or mark any saved task completed from that report.
 Existing explicit transfers remain saved and can add previously approved one-time tasks or food.
 
-From December 7, meals run at 07:00, 14:00, and 19:00 in `Europe/London`.
+Meals still run at 07:00, 14:00, and 19:00 in `Europe/London`.
 The plan file contains every exact meal portion and stage end date.
-The transition ends December 19. The final daily portions are 85 g Jelly and 38 g Kitten Dry.
+The transition ends December 18. The final daily portions are 85 g Jelly and 38 g Kitten Dry.
 The product labels are `Мусс`, `Jelly`, `Гастро сухой`, and `Kitten Dry`.
 Treatment instructions, caregiver mentions, cleaning routines, and buttons stay unchanged.
 
-Eight stage notices run once at 19:30 on the day before each change.
+Stage notices run once at 19:30 on the day before each change.
+The first shifted advance notice falls before approval and is not sent late.
+The remaining notice dates are December 6, 7, 8, 10, 12, 15, and 17.
 They mention both caregivers and show only tomorrow's breakfast products and grams.
 The first-morning banner also shows only that meal, not daily totals or later meals.
 Automatic repeats and previous-feeding warnings remain disabled.

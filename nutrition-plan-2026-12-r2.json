@@ -1,0 +1,313 @@
+{
+  "id": "nutrition-2026-12-06-r2",
+  "approved_by": "palmette",
+  "approved_message": "telegram_-1004424243504_793",
+  "approved_at": "2026-12-06T10:50:49+00:00",
+  "effective": "2026-12-06",
+  "notice_time": "19:30",
+  "notice_scope": "breakfast",
+  "food_display": "labels",
+  "food_transfer_policy": "planned_only",
+  "approval_context": "Veterinary approval of approximately 234 kcal/day and the transition was reported by palmette in telegram_-1004424243504_784 at 2026-12-06T00:18:09Z. Calories were not independently verified. Message telegram_-1004424243504_786 at 00:19:30Z confirms no further food after the reported intake, requests only the December 6 dinner remainder, and stops storage reminders. Message telegram_-1004424243504_793 explicitly moves the December 7 stage to December 6 and all later stages and advance notices one calendar day earlier. Meal times, portions, reported intake, cleaning and treatment dates stay unchanged. The earlier dinner-only remainder is superseded, not added to the new meals. Preserve saved checklists and transfers.",
+  "food_products": {
+    "wet": {
+      "name": "Royal Canin Veterinary Diet Gastrointestinal Kitten Ultra Soft Mousse",
+      "label": "Мусс",
+      "button_label": "Мусс",
+      "pack_grams": 195
+    },
+    "wet_new": {
+      "name": "Royal Canin Kitten Wet Food in Jelly",
+      "label": "Jelly",
+      "button_label": "Jelly",
+      "pack_grams": 85
+    },
+    "dry": {
+      "name": "Royal Canin Veterinary Diet Gastrointestinal Kitten Dry Food",
+      "label": "Гастро сухой",
+      "button_label": "Гастро сухой"
+    },
+    "dry_new": {
+      "name": "Royal Canin Kitten Dry Food",
+      "label": "Kitten Dry",
+      "button_label": "Kitten Dry"
+    }
+  },
+  "stages": [
+    {
+      "id": "dec_r2_2026_12_06",
+      "start": "2026-12-06",
+      "end": "2026-12-06",
+      "label": "Переход на Jelly",
+      "morning_notice": true,
+      "advance_notice": "Переход на Jelly.",
+      "wet": [
+        30,
+        30,
+        30
+      ],
+      "daily_wet": 90,
+      "wet_new": [
+        13,
+        13,
+        12
+      ],
+      "daily_wet_new": 38,
+      "dry": [
+        8,
+        8,
+        9
+      ],
+      "daily_dry": 25,
+      "dry_new": [
+        0,
+        0,
+        0
+      ],
+      "daily_dry_new": 0
+    },
+    {
+      "id": "dec_r2_2026_12_07",
+      "start": "2026-12-07",
+      "end": "2026-12-07",
+      "label": "Меняем порции",
+      "morning_notice": true,
+      "advance_notice": "Меняем порции.",
+      "wet": [
+        22,
+        21,
+        22
+      ],
+      "daily_wet": 65,
+      "wet_new": [
+        18,
+        18,
+        18
+      ],
+      "daily_wet_new": 54,
+      "dry": [
+        9,
+        9,
+        10
+      ],
+      "daily_dry": 28,
+      "dry_new": [
+        0,
+        0,
+        0
+      ],
+      "daily_dry_new": 0
+    },
+    {
+      "id": "dec_r2_2026_12_08",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "label": "Увеличиваем Jelly",
+      "morning_notice": true,
+      "advance_notice": "Увеличиваем Jelly.",
+      "wet": [
+        13,
+        13,
+        14
+      ],
+      "daily_wet": 40,
+      "wet_new": [
+        23,
+        23,
+        24
+      ],
+      "daily_wet_new": 70,
+      "dry": [
+        10,
+        10,
+        10
+      ],
+      "daily_dry": 30,
+      "dry_new": [
+        0,
+        0,
+        0
+      ],
+      "daily_dry_new": 0
+    },
+    {
+      "id": "dec_r2_2026_12_09",
+      "start": "2026-12-09",
+      "end": "2026-12-10",
+      "label": "Только Jelly и Гастро сухой",
+      "morning_notice": true,
+      "advance_notice": "Только Jelly и Гастро сухой.",
+      "wet": [
+        0,
+        0,
+        0
+      ],
+      "daily_wet": 0,
+      "wet_new": [
+        28,
+        28,
+        29
+      ],
+      "daily_wet_new": 85,
+      "dry": [
+        12,
+        12,
+        12
+      ],
+      "daily_dry": 36,
+      "dry_new": [
+        0,
+        0,
+        0
+      ],
+      "daily_dry_new": 0
+    },
+    {
+      "id": "dec_r2_2026_12_11",
+      "start": "2026-12-11",
+      "end": "2026-12-12",
+      "label": "Добавляем Kitten Dry",
+      "morning_notice": true,
+      "advance_notice": "Добавляем Kitten Dry.",
+      "wet": [
+        0,
+        0,
+        0
+      ],
+      "daily_wet": 0,
+      "wet_new": [
+        28,
+        28,
+        29
+      ],
+      "daily_wet_new": 85,
+      "dry": [
+        9,
+        9,
+        9
+      ],
+      "daily_dry": 27,
+      "dry_new": [
+        3,
+        3,
+        4
+      ],
+      "daily_dry_new": 10
+    },
+    {
+      "id": "dec_r2_2026_12_13",
+      "start": "2026-12-13",
+      "end": "2026-12-15",
+      "label": "Увеличиваем Kitten Dry",
+      "morning_notice": true,
+      "advance_notice": "Увеличиваем Kitten Dry.",
+      "wet": [
+        0,
+        0,
+        0
+      ],
+      "daily_wet": 0,
+      "wet_new": [
+        28,
+        28,
+        29
+      ],
+      "daily_wet_new": 85,
+      "dry": [
+        6,
+        5,
+        6
+      ],
+      "daily_dry": 17,
+      "dry_new": [
+        6,
+        7,
+        7
+      ],
+      "daily_dry_new": 20
+    },
+    {
+      "id": "dec_r2_2026_12_16",
+      "start": "2026-12-16",
+      "end": "2026-12-17",
+      "label": "Завершаем переход",
+      "morning_notice": true,
+      "advance_notice": "Завершаем переход.",
+      "wet": [
+        0,
+        0,
+        0
+      ],
+      "daily_wet": 0,
+      "wet_new": [
+        28,
+        28,
+        29
+      ],
+      "daily_wet_new": 85,
+      "dry": [
+        3,
+        3,
+        3
+      ],
+      "daily_dry": 9,
+      "dry_new": [
+        10,
+        9,
+        10
+      ],
+      "daily_dry_new": 29
+    },
+    {
+      "id": "dec_r2_2026_12_18",
+      "start": "2026-12-18",
+      "end": null,
+      "label": "Переход завершён",
+      "morning_notice": true,
+      "advance_notice": "Переход завершён.",
+      "wet": [
+        0,
+        0,
+        0
+      ],
+      "daily_wet": 0,
+      "wet_new": [
+        28,
+        28,
+        29
+      ],
+      "daily_wet_new": 85,
+      "dry": [
+        0,
+        0,
+        0
+      ],
+      "daily_dry": 0,
+      "dry_new": [
+        13,
+        12,
+        13
+      ],
+      "daily_dry_new": 38
+    }
+  ],
+  "reported_eaten": [
+    {
+      "date": "2026-12-06",
+      "grams": {
+        "wet": 41,
+        "wet_new": 16,
+        "dry": 13
+      },
+      "reported_by": "palmette",
+      "reported_at": "2026-12-06T00:19:30+00:00",
+      "source_message": "telegram_-1004424243504_786"
+    }
+  ],
+  "storage_safety": {
+    "label_storage_limit_hours": null,
+    "do_not_issue_expired_open_can_food": true,
+    "require_safe_source_for_servings_after_label_limit": true,
+    "reminders_enabled": false
+  }
+}

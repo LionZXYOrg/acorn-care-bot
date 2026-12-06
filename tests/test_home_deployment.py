@@ -174,7 +174,7 @@ class StandaloneHomeTests(unittest.TestCase):
 
     def test_approved_configuration_loads_and_preserves_nutrition_plan(self):
         config = load_care_config(STANDALONE / 'config.json')
-        plan = json.loads((ROOT / 'nutrition-plan-2026-12.json').read_text())
+        plan = json.loads((ROOT / 'nutrition-plan-2026-12-r2.json').read_text())
         self.assertEqual(config['nutrition_plan'], plan)
         self.assertEqual(config['nutrition_plan_id'], plan['id'])
         self.assertEqual(config['nutrition_notice_time'], plan['notice_time'])
