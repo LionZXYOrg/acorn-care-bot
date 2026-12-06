@@ -144,6 +144,11 @@ class Store:
                 if s['config'].get('previous_feeding_reminders', True) != enabled:
                     s['config']['previous_feeding_reminders'] = enabled
                     care.audit(s, 'previous_feeding_reminders_changed', 'configuration', now, enabled=enabled)
+            if 'nutrition_advance_notices' in care.BOOT_CONFIG:
+                enabled = care.BOOT_CONFIG['nutrition_advance_notices']
+                if s['config'].get('nutrition_advance_notices', True) != enabled:
+                    s['config']['nutrition_advance_notices'] = enabled
+                    care.audit(s, 'nutrition_advance_notices_changed', 'configuration', now, enabled=enabled)
             # Explicit care corrections take precedence over a nutrition plan's care slots.
             for kind in ('bowls', 'water'):
                 if care.BOOT_CONFIG.get(kind + '_morning_only') is True:

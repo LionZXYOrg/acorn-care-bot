@@ -899,7 +899,8 @@ def emission_notices(s, item, now):
     """Drop only transition notices invalidated before outbox delivery."""
     nutrition = set(item.get('nutrition_notices', {}).values())
     suppressed = set()
-    if nutrition and (s.get('progression_hold') or instant(item['at']).date() != now.date()):
+    if nutrition and (not s['config'].get('nutrition_advance_notices', True)
+                      or s.get('progression_hold') or instant(item['at']).date() != now.date()):
         suppressed.update(nutrition)
     active_stages = {stage['id'] for stage in s['config']['stages']}
     suppressed.update(text for key, text in item.get('nutrition_notices', {}).items()
@@ -994,7 +995,8 @@ def tick(s, now):
     for cid in fresh:
         s['checklists'][cid]['announced_at'] = iso(now)
     nutrition_notices = {}
-    if not s.get('progression_hold') and now.strftime('%H:%M') >= config.get('nutrition_notice_time', '19:30'):
+    if (config.get('nutrition_advance_notices', True) and not s.get('progression_hold')
+            and now.strftime('%H:%M') >= config.get('nutrition_notice_time', '19:30')):
         for stage in config['stages']:
             if (stage.get('advance_notice') and now.date() == date.fromisoformat(stage['start']) - timedelta(days=1)
                     and stage['id'] not in s.get('nutrition_notices', {})):

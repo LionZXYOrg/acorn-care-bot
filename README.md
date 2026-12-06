@@ -140,6 +140,13 @@ Current food, cleaning, and treatment reminders stay unchanged.
 Saved task status, food amounts, and explicit transfers stay unchanged.
 Owners can still inspect and confirm historical tasks.
 
+To stop separate advance nutrition notices, set the boolean `nutrition_advance_notices` to `false` in the care configuration.
+The default is `true`. Startup applies an explicit value to saved state, after it loads the nutrition plan.
+The bot also filters notices that it prepared before the change but did not send.
+Meal checklists, morning portion-change notices, treatments, confirmations, transfers, and health holds stay unchanged.
+Both home profiles set this flag to `false`, so no separate 19:30 nutrition notice runs.
+The legacy example has no advance nutrition notices and leaves the flag unset.
+
 ### Scheduled treatments
 
 The optional `treatments` list adds owner-approved treatment reminders to care checklists.
@@ -194,7 +201,7 @@ The transition ends December 18. The final daily portions are 85 g Jelly and 38 
 The product labels are `Мусс`, `Jelly`, `Гастро сухой`, and `Kitten Dry`.
 Treatment instructions, caregiver mentions, cleaning routines, and buttons stay unchanged.
 
-Stage notices run once at 19:30 on the day before each change.
+When `nutrition_advance_notices` is `true`, stage notices run once at 19:30 on the day before each change.
 The first shifted advance notice falls before approval and is not sent late.
 The remaining notice dates are December 6, 7, 8, 10, 12, 15, and 17.
 They mention both caregivers and show only tomorrow's breakfast products and grams.

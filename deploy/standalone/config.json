@@ -6,6 +6,7 @@
   "repeat_minutes": 30,
   "automatic_repeats": false,
   "previous_feeding_reminders": false,
+  "nutrition_advance_notices": false,
   "bowls_morning_only": true,
   "water_morning_only": true,
   "quiet_start": "23:00",
