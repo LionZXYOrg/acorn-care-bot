@@ -48,6 +48,8 @@ A compatible Telegram client and the `sendRichMessage` API are required.
 
 Each publication refreshes all five council sources and matches the exact configured property.
 The parser uses the published Week A/B calendar and applies holiday revisions once.
+A holiday table cell that says `No change` confirms the usual collection date.
+The parser still checks the publication year, weekdays, and conflicting revisions.
 It warns about unconfirmed holiday dates instead of guessing.
 A failed fetch never uses cached data as a fallback.
 A council failure leaves the previous pin and sends at most one fixed alert per week.

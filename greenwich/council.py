@@ -382,8 +382,11 @@ def _holiday_mapping(html: str, asof_year: int) -> tuple[dict[date, date], list[
         for row in table.rows[1:]:
             if len(row) != 2 or not all(row):
                 raise CouncilError("Unrecognised council holiday table row")
-            rows.append((_date_parts(row[headers.index("usual collection day")], holiday=True),
-                         _date_parts(row[headers.index("revised collection day")], holiday=True)))
+            usual = _date_parts(row[headers.index("usual collection day")], holiday=True)
+            revised_text = row[headers.index("revised collection day")]
+            # "No change" confirms the usual date, including holiday backlog weeks.
+            revised = usual if _key(revised_text) == "no change" else _date_parts(revised_text, holiday=True)
+            rows.append((usual, revised))
         if not rows:
             raise CouncilError("The council holiday table is empty")
         year = _heading_year(table)
